@@ -1,5 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.package_tester">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
         android:label="Your App"
         android:icon="@mipmap/ic_launcher">

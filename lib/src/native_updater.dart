@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:in_app_update/in_app_update.dart';
-import 'package:package_info/package_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'error_material_alert.dart';
 import 'update_cupertino_alert.dart';
@@ -87,7 +87,7 @@ class NativeUpdater {
     Widget alert = UpdateCupertinoAlert(
       forceUpdate: _forceUpdate,
       appName: _appName,
-      appStoreUrl: _appStoreUrl!,
+      appStoreUrl: _appStoreUrl ?? '',
       description: _iOSDescription ?? selectedDefaultDescription,
       updateButtonLabel: _iOSUpdateButtonLabel ?? 'Update',
       closeButtonLabel: _iOSCloseButtonLabel ?? 'Close App',
@@ -97,7 +97,7 @@ class NativeUpdater {
 
     showDialog(
       context: _context,
-      barrierDismissible: _forceUpdate ? false : true,
+      barrierDismissible: !_forceUpdate,
       builder: (BuildContext context) {
         return alert;
       },
@@ -107,9 +107,9 @@ class NativeUpdater {
   void _showMaterialAlertDialog() async {
     /// In App Update Related
     try {
-      AppUpdateInfo _updateInfo = await InAppUpdate.checkForUpdate();
+      AppUpdateInfo updateInfo = await InAppUpdate.checkForUpdate();
 
-      if (_updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+      if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
         if (_forceUpdate == true) {
           InAppUpdate.performImmediateUpdate()
               .catchError((e) => developer.log(e.toString()));

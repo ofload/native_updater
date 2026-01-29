@@ -61,9 +61,12 @@ class _HomeState extends State<Home> {
     ));
 
     try {
-      Response response = await dio.get('/get');
+      await dio.get('/get');
     } on DioError catch (e) {
-      checkVersion(e.response!.statusCode!);
+      var code = e.response?.statusCode;
+      if(code != null){
+        checkVersion(code);
+      }
     }
   }
 }
